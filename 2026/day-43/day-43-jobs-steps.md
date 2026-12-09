@@ -47,8 +47,11 @@ Then use a **GitHub context variable** — print the commit SHA and the actor (w
 2. Create a second job that **reads that output** and prints it
 3. Pass the value using `outputs:` and `needs.<job>.outputs.<name>`
 
-Write in your notes: Why would you pass outputs between jobs?
+<img width="865" height="575" alt="image" src="https://github.com/user-attachments/assets/d2d74756-29f2-4f31-aa2b-890bc56f4792" />
+<img width="865" height="575" alt="image" src="https://github.com/user-attachments/assets/a172a07e-ad6b-4985-8dbb-2d7f4b6eee27" />
 
+Write in your notes: Why would you pass outputs between jobs?
+- we pass outputs between jobs to share lightweight metadata, decisions, or identifiers across isolated runner machines without repeating work
 ---
 
 ### Task 4: Conditionals
