@@ -31,6 +31,7 @@ Write in your notes: Why should you never print secrets in CI logs?
 1. Pass a secret to a step as an environment variable
 2. Use it in a shell command without ever hardcoding it
 3. Add `DOCKER_USERNAME` and `DOCKER_TOKEN` as secrets (you'll need these on Day 45)
+   <img width="1606" height="776" alt="image" src="https://github.com/user-attachments/assets/25c29b3c-8a8a-4194-a476-bf27b6e0e90d" />
 
 ---
 
@@ -39,7 +40,10 @@ Write in your notes: Why should you never print secrets in CI logs?
 2. Use `actions/upload-artifact` to save it
 3. After the workflow runs, download the artifact from the Actions tab
 
+<img width="881" height="626" alt="image" src="https://github.com/user-attachments/assets/01630afc-1585-4c06-8583-15086caed10c" />
+
 **Verify:** Can you see and download it from GitHub?
+<img width="1775" height="910" alt="image" src="https://github.com/user-attachments/assets/4b6d1ee2-2545-43a6-9555-a122c09f88f9" />
 
 ---
 
@@ -47,8 +51,11 @@ Write in your notes: Why should you never print secrets in CI logs?
 1. Job 1: generate a file and upload it as an artifact
 2. Job 2: download the artifact from Job 1 and use it (print its contents)
 
-Write in your notes: When would you use artifacts in a real pipeline?
+<img width="881" height="710" alt="image" src="https://github.com/user-attachments/assets/7e93f0a0-f6d8-410e-9992-1e5be4dff742" />
+<img width="1811" height="945" alt="image" src="https://github.com/user-attachments/assets/efba7528-a7f1-43ab-b0c2-13c8eb3153e5" />
 
+Write in your notes: When would you use artifacts in a real pipeline?
+- In a real CI/CD pipeline, we use artifacts whenever we need to persist files after a job finishes—either to pass compiled outputs to downstream jobs or to inspect diagnostic reports later.
 ---
 
 ### Task 5: Run Real Tests in CI
