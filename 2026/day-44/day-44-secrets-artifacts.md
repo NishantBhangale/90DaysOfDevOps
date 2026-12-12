@@ -79,8 +79,11 @@ Take any script from your earlier days (Python or Shell) and run it in CI:
 ### Task 6: Caching
 1. Add `actions/cache` to a workflow that installs dependencies
 2. Run it twice — observe the time difference
-3. Write in your notes: What is being cached and where is it stored?
+<img width="1837" height="995" alt="image" src="https://github.com/user-attachments/assets/4388a8f5-1b88-48aa-afdd-ed61c78ae38a" />
+<img width="1837" height="995" alt="image" src="https://github.com/user-attachments/assets/019e0cee-6a47-42eb-ab4f-affa79ed7a00" />
 
+4. Write in your notes: What is being cached and where is it stored?
+- Node_modules dependency folder is stored as a compressed archive in GitHub's cloud cache storage tied to current repository
 ---
 
 ## Hints
