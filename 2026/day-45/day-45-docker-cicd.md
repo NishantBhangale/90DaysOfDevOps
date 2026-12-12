@@ -47,12 +47,17 @@ Add steps to:
 
 **Verify:** Go to Docker Hub — is your image there with both tags?
 
+<img width="1845" height="798" alt="image" src="https://github.com/user-attachments/assets/a6d704f7-50c9-4d61-a0a2-5885d40422d4" />
+<img width="1845" height="798" alt="image" src="https://github.com/user-attachments/assets/91896fe5-10b9-4244-b06d-f60800cbbdf9" />
+
 ---
 
 ### Task 4: Only Push on Main
 Add a condition so the push step only runs on the `main` branch — not on feature branches or PRs.
 
 Test it: push to a feature branch and verify the image is built but NOT pushed.
+<img width="1845" height="1006" alt="image" src="https://github.com/user-attachments/assets/0a593232-688e-41a9-a923-de51aad27bb6" />
+<img width="1845" height="1020" alt="image" src="https://github.com/user-attachments/assets/f0e58e8f-dff8-43f3-b1d9-0a3f8f6be17c" />
 
 ---
 
@@ -61,15 +66,35 @@ Test it: push to a feature branch and verify the image is built but NOT pushed.
 2. Add it to your `README.md`
 3. Push — the badge should show green
 
+<img width="1845" height="1020" alt="image" src="https://github.com/user-attachments/assets/ccdb9280-a04d-42ec-8c1e-b60240add5ae" />
+<img width="1845" height="1020" alt="image" src="https://github.com/user-attachments/assets/7db3f7e0-f973-4e02-98f8-9e08b7c580fa" />
+
 ---
 
 ### Task 6: Pull and Run It
 1. On your local machine (or a cloud server), pull the image you just pushed
 2. Run it
 3. Confirm it works
+<img width="1220" height="417" alt="image" src="https://github.com/user-attachments/assets/5a538f34-de88-4b4d-a640-1ee0faf58fa2" />
+<img width="1220" height="417" alt="image" src="https://github.com/user-attachments/assets/e988c23c-f372-4937-b000-b84ecf57626f" />
 
 Write in your notes: What is the full journey from `git push` to a running container?
-
+* After git push the github action is triggered and the workflow runs.
+* In GitHub workflow 
+  - The code is checked out
+     - uses: actions/checkout@v4
+  - LogIn to DockerHub using secrets and variables
+     - uses: docker/login-action@v4
+  - Code is Build, Tagged & Pushed to DockerHub
+    - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+            context: .
+            file: ./Dockerfile
+            push: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+            tags: ${{ vars.DOCKERHUB_USERNAME }}/repo:sha-${{ github.sha }}
+  - You can pull the image on your local or cloud server and run
+    - docker pull nishant9272/repo:sha-c2f4515baf027edd75726efd32511e8cdc496a5d
 ---
 
 ## Hints
