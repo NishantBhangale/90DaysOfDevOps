@@ -67,8 +67,13 @@ Take any script from your earlier days (Python or Shell) and run it in CI:
    - Runs the script
    - Fails the pipeline if the script exits with a non-zero code
 3. Intentionally break the script — verify the pipeline goes red
-4. Fix it — verify it goes green again
 
+<img width="764" height="470" alt="image" src="https://github.com/user-attachments/assets/327fb434-f7eb-4bf3-b449-2ffebadb4c02" />
+<img width="764" height="759" alt="image" src="https://github.com/user-attachments/assets/408b215e-b860-403c-a178-0466ad1b4ff8" />
+<img width="1811" height="826" alt="image" src="https://github.com/user-attachments/assets/7147294d-3be6-4a1a-ae96-4c4389301fe4" />
+
+4. Fix it — verify it goes green again
+<img width="1837" height="906" alt="image" src="https://github.com/user-attachments/assets/2ecdf547-6fcb-4f4d-8437-e8eb9f7bbfc5" />
 ---
 
 ### Task 6: Caching
