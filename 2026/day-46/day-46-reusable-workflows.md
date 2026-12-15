@@ -54,7 +54,7 @@ Before writing any code, research and answer in your notes:
         secrets: inherit
     ```
 4. Where must a reusable workflow file live?
-  - In the .github/workflows/ directory of a repository, and directly in that folder, since subfolders aren't supported. The caller can be in the same repo
+     - In the .github/workflows/ directory of a repository, and directly in that folder, since subfolders aren't supported. The caller can be in the same repo
     ---
  ### Task 2: Create Your First Reusable Workflow
   Create `.github/workflows/reusable-build.yml`:
@@ -70,6 +70,8 @@ Before writing any code, research and answer in your notes:
        - Prints `Docker token is set: true` (never print the actual secret)
     
   **Verify:** This file alone won't run — it needs a caller. That's next.
+<img width="785" height="791" alt="image" src="https://github.com/user-attachments/assets/71f092fb-1caf-423e-9c07-f541bdc76da7" />
+
       ---
    
 
@@ -91,6 +93,11 @@ Create `.github/workflows/call-build.yml`:
 
 **Verify:** In the Actions tab, do you see the caller triggering the reusable workflow? Click into the job — can you see the inputs printed?
 
+<img width="785" height="486" alt="image" src="https://github.com/user-attachments/assets/11bf50ae-cc1c-457c-9bb4-eafffd3a6679" />
+
+<img width="1788" height="677" alt="image" src="https://github.com/user-attachments/assets/dc1212f8-1f3f-4049-b0b5-5a1d14fb5717" />
+
+
 ---
 
 ### Task 4: Add Outputs to the Reusable Workflow
@@ -102,6 +109,12 @@ Extend `reusable-build.yml`:
    - Reads and prints the `build_version` output
 
 **Verify:** Does the second job print the version from the reusable workflow?
+<img width="1130" height="842" alt="image" src="https://github.com/user-attachments/assets/d86a7998-3b01-45e9-aa65-c2c95b5f5f3b" />
+
+<img width="1094" height="534" alt="image" src="https://github.com/user-attachments/assets/f3c8611c-84bc-4f19-a84b-ad3d4476eedc" />
+
+<img width="1094" height="273" alt="image" src="https://github.com/user-attachments/assets/6ae54bb9-b980-482a-b012-b192d1b8c220" />
+
 
 ---
 
