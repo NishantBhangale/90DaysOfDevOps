@@ -127,7 +127,14 @@ Create a **custom composite action** in your repo at `.github/actions/setup-and-
    - Set an output called `greeted` with value `true`
 3. Use the composite action in a new workflow with `uses: ./.github/actions/setup-and-greet`
 
+<img width="1016" height="781" alt="image" src="https://github.com/user-attachments/assets/57c3bcaa-0e80-4717-bfe4-1551051052ae" />
+
+<img width="1016" height="781" alt="image" src="https://github.com/user-attachments/assets/c2bb3ca0-f78e-412a-9cc4-375fa4b67f30" />
+
+
 **Verify:** Does your custom action run and print the greeting?
+
+<img width="1288" height="842" alt="image" src="https://github.com/user-attachments/assets/990b8052-cb18-461c-abe1-7788e06b974b" />
 
 ---
 
@@ -137,11 +144,11 @@ Fill this in your notes:
 | | Reusable Workflow | Composite Action |
 |---|---|---|
 | Triggered by | `workflow_call` | `uses:` in a step |
-| Can contain jobs? | ? | ? |
-| Can contain multiple steps? | ? | ? |
-| Lives where? | ? | ? |
-| Can accept secrets directly? | ? | ? |
-| Best for | ? | ? |
+| Can contain jobs? | Yes, one or more jobs, each with its own runner | No, only steps |
+| Can contain multiple steps? | Yes, inside its jobs | Yes, and every `run:` step needs `shell:` |
+| Lives where? | `.github/workflows/` (directly in that folder, no subfolders) | Any folder with an `action.yml`, usually `.github/actions/<name>/action.yml` |
+| Can accept secrets directly? | Yes, through a `secrets:` block under `workflow_call` | No, there is no `secrets:` block, so pass them as inputs or `env:` |
+| Best for | Reusing a whole pipeline (build, test, deploy) across workflows or repos | Reusing a group of steps inside a job (setup, install tools, greet) |
 
 ---
 
