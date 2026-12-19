@@ -26,6 +26,9 @@ Create `.github/workflows/pr-lifecycle.yml` that triggers on `pull_request` with
 
 Test it: create a PR, push an update to it, then merge it. Watch the workflow fire each time with a different event type.
 
+<img width="1853" height="578" alt="image" src="https://github.com/user-attachments/assets/ff5292ab-f1fe-44a5-8004-1314d087e271" />
+<img width="1335" height="578" alt="image" src="https://github.com/user-attachments/assets/fbb7de8e-7e6a-4736-a02e-99fdbed60e1a" />
+
 ---
 
 ### Task 2: PR Validation Workflow
@@ -42,6 +45,9 @@ Create `.github/workflows/pr-checks.yml` — a real-world PR gate:
    - Warns (but doesn't fail) if the PR description is empty
 
 **Verify:** Open a PR from a badly named branch — does the check fail?
+<img width="1866" height="1003" alt="image" src="https://github.com/user-attachments/assets/991d8352-8e62-4d3e-a3fb-f55032c73525" />
+<img width="1866" height="1003" alt="image" src="https://github.com/user-attachments/assets/39a98ea2-7b9f-4aa5-80ae-564ff315c719" />
+<img width="1866" height="1003" alt="image" src="https://github.com/user-attachments/assets/98a0f630-d4f7-431f-a9d5-d3de4236355a" />
 
 ---
 
