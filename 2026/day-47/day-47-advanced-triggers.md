@@ -60,10 +60,21 @@ Create `.github/workflows/scheduled-tasks.yml`:
 
 Write in your notes:
 - The cron expression for: every weekday at 9 AM IST
+  on:
+  schedule:
+    - cron: '30 3 * * 1-5'
 - The cron expression for: first day of every month at midnight
+  on:
+  schedule:
+    - cron: '0 0 1 * *'
 - Why GitHub says scheduled workflows may be delayed or skipped on inactive repos
+  **Auto-pause: If a public repo has no activity for 60 days, GitHub switches off its scheduled workflows on its own. This saves resources on abandoned repos.
+  **Fix: Re-enable the workflow in the Actions tab, or push a new commit. Either one starts it again.
+  **Busy servers: Many schedules fire at the same time, especially at the start of the hour. So runs can start late, and sometimes get dropped.
+  **Best effort only: GitHub does not promise exact timing for scheduled runs.
 
 **Important:** Also add `workflow_dispatch` so you can test it manually without waiting for the schedule.
+   <img width="734" height="638" alt="image" src="https://github.com/user-attachments/assets/2300d492-505f-4d27-b1cd-e666aa393279" />
 
 ---
 
@@ -84,9 +95,18 @@ Create `.github/workflows/smart-triggers.yml`:
      - 'docs/**'
    ```
 3. Add branch filters to only trigger on `main` and `release/*` branches
-4. Test it: push a change to a `.md` file — does the workflow skip?
+
+   <img width="788" height="495" alt="image" src="https://github.com/user-attachments/assets/2be4386c-6427-4e60-a543-3de24e81b0d0" />
+
+5. Test it: push a change to a `.md` file — does the workflow skip?
+   <img width="1000" height="523" alt="image" src="https://github.com/user-attachments/assets/54cbce0d-e7fe-4de3-87f6-17769c3b5540" />
+
 
 Write in your notes: When would you use `paths` vs `paths-ignore`?
+- paths: Use it when the workflow should run only if certain files change. It is an allow-list.
+  Example: run backend tests only when src/** or package.json changes.
+- paths-ignore: Use it when the workflow should run on every change except certain files. It is a block-list.
+  Example: run CI on everything, but skip it when only docs/** or *.md files change.
 
 ---
 
