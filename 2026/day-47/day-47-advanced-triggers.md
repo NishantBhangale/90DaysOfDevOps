@@ -125,6 +125,10 @@ Create two workflows:
    - Print a warning and exit if it failed
 
 **Verify:** Push a commit — does the test workflow run first, then trigger the deploy workflow?
+<img width="870" height="561" alt="image" src="https://github.com/user-attachments/assets/f35e8da5-c669-49eb-9fd4-1320c026810d" />
+<img width="870" height="561" alt="image" src="https://github.com/user-attachments/assets/e9cc53e2-f8be-4858-9d49-27cb04a2a45c" />
+<img width="1028" height="672" alt="image" src="https://github.com/user-attachments/assets/28c74581-6710-4b9a-9bed-3917528183b1" />
+<img width="1220" height="710" alt="image" src="https://github.com/user-attachments/assets/c2252c97-1bea-4f4e-901c-aa6be226ae4c" />
 
 ---
 
@@ -138,9 +142,17 @@ Create two workflows:
      -f event_type=deploy-request \
      -f client_payload='{"environment":"production"}'
    ```
+<img width="870" height="462" alt="image" src="https://github.com/user-attachments/assets/ed11583c-76c7-4b3c-b919-751533bf86f4" />
+<img width="1340" height="510" alt="image" src="https://github.com/user-attachments/assets/2ce0d99a-6dd5-40de-bfe2-9082da9bff50" />
+<img width="1549" height="510" alt="image" src="https://github.com/user-attachments/assets/58871a67-8f71-41e5-85e2-f70163dfdf59" />
+
 
 Write in your notes: When would an external system (like a Slack bot or monitoring tool) trigger a pipeline?
-
+   - Slack bot: someone types /deploy prod in Slack, and the bot calls the GitHub API to start the deploy workflow.
+   - Monitoring tool: an alert fires (high error rate, failed health check), and the tool triggers a rollback or diagnostic workflow.
+   - Another CI/CD system or service: a build finishes in another tool, and it triggers the GitHub pipeline to continue.
+   - Content or data change: a CMS publish or a new file in cloud storage triggers a rebuild.
+   - Internal portal or script: a button in a company dashboard starts a release.
 ---
 
 ## Hints
